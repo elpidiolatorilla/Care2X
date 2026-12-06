@@ -47,6 +47,12 @@ The project began as Care 2002. A SourceForge project was registered on 19 May 2
 
 Care2X is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 2 of the License, or (at your option) any later version. See [LICENSE](LICENSE) for the full text.
 
+## Credits
+
+Special thanks to Tim Schofield ([@timschofield](https://github.com/timschofield)) for maintaining [care2x/care2x](https://github.com/care2x/care2x) and for his work modernizing Care2X for PHP 8. His commits are included in this repository's history with his authorship preserved.
+
+Thanks as well to everyone who has contributed to Care2X over the years. The full list is in the commit history and on the repository's contributors page.
+
 ## Contributing
 
 Contributions are welcome. Please open an issue to discuss a change, or submit a pull request with a clear description of the work.
