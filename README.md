@@ -51,4 +51,4 @@ Care2X is free software: you can redistribute it and/or modify it under the term
 
 Contributions are welcome. Please open an issue to discuss a change, or submit a pull request with a clear description of the work.
 
-Documentation and background remain at [care2x.org](https://www.care2x.org/). Historical mailing lists are on [SourceForge](https://sourceforge.net/projects/care2002/).
+Questions, announcements, and development talk happen in [GitHub Discussions](https://github.com/elpidiolatorilla/Care2X/discussions), which replaces the former SourceForge mailing lists. Documentation and background remain at [care2x.org](https://www.care2x.org/).
