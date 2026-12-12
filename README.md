@@ -43,6 +43,10 @@ The Care2X infrastructure has been described as four independently installable c
 
 The project began as Care 2002. A SourceForge project was registered on 19 May 2002, and Elpidio Latorilla is the original author and maintainer. The name changed to Care2X during beta work in 2003. The first official release, version 1.1, appeared on 12 January 2004. Later public releases include 2.6.27 (January 2012) and 2.7 alpha (March 2015).
 
+## Documentation
+
+The historical Care2X help wiki (251 pages: User's, Administrator's, Developer's and Technical manuals, clinical and configuration topics), recovered from the Wayback Machine after wiki.care2x.org went offline, lives in [docs/wiki/](docs/wiki/README.md). Note: the content dates from ~2010 and predates PHP 8.
+
 ## License
 
 Care2X is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 2 of the License, or (at your option) any later version. See [LICENSE](LICENSE) for the full text.
