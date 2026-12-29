@@ -111,7 +111,8 @@ $version->addFinalAction('CreateLock', 'Lock the Installer', array(
 $version->addFinalAction('RenameFile', 'Rename Critical Installation Files', array(
     'message' => "Critical installation files renamed",
     'files' => array(
-        APP_PATH.'/installer/install.php' => APP_PATH.'/installer/install_'.random_int(1,2147483647).'.php')
+        APP_PATH.'/installer/install.php' => APP_PATH.'/installer/install_'.random_int(1,2147483647).'.php',
+        APP_PATH.'/installer/index.php' => APP_PATH.'/installer/index_'.random_int(1,2147483647).'.php')
 
     ));
 $versions->add($version);
