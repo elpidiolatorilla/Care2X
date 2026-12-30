@@ -30,7 +30,7 @@ class AdminPasswordConfirmed extends BaseTest {
         } else if (isset($this->params['password'])) {
             $this->password = $this->params['password'];
         } else {
-            $this->result_message = "Could not determine administrator password, please provide a password_field or password parameter!";
+            $this->result_message = "Could not determine password, please provide a password_field or password parameter!";
             return FALSE;
         }
 
@@ -40,7 +40,7 @@ class AdminPasswordConfirmed extends BaseTest {
         } else if (isset($this->params['confirm'])) {
             $this->confirm = $this->params['confirm'];
         } else {
-            $this->result_message = "Could not determine administrator confirm password, please provide a confirm_field or confirm parameter!";
+            $this->result_message = "Could not determine confirm password, please provide a confirm_field or confirm parameter!";
             return FALSE;
         }
     }
@@ -51,12 +51,13 @@ class AdminPasswordConfirmed extends BaseTest {
             return $this->result;
         }
 
+        $label = isset($this->params['label']) ? $this->params['label'] : 'Administrator';
         if (strcmp($this->password, $this->confirm) == 0) {
             $this->result = INSTALLER_TEST_SUCCESS;
-            $this->result_message = "Administrator password confirmed correctly";
+            $this->result_message = $label . " password confirmed correctly";
         } else {
             $this->result = INSTALLER_TEST_FAIL;
-            $this->result_message = "Administrator password is not confirmed correctly. Make sure you have entered identical values in the 'Password' and 'Confirm Password' fields";
+            $this->result_message = $label . " password is not confirmed correctly. Make sure you have entered identical values in the 'Password' and 'Password Confirm' fields";
         }
 
         return $this->result;

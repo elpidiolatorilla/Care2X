@@ -1,18 +1,17 @@
 <tr><td>
-<p>Welcome to the Care2x Installation procedure. </p>
-<p>You are about to install <b>{$APP_NAME|upper} {$LONG_VERSION}</b>. </p>
-<p>The installation procedure consists of the following steps:
+<p>Welcome to the Care2X installer.</p>
+<p>You are about to install <b>{$APP_NAME|upper} {$LONG_VERSION}</b>. The installer will guide you through the following steps:</p>
 <ul>
-	<li>Collect Information: you will be asked to provide some configuration information for the installer like database location, administrator user credentials, etc. </li>
-	<li>System Checks: your system will be checked if it meets all the requirements for successful installation of Care2x. </li>
-	<li>License Agreement: you will be asked to read carefully and accept the GNU General Public License under which Care2x is distributed. </li>
-	<li>Install Database Schema: database schema that is the backbone of a properly working Care2x system will be installed. </li>
-	<li>Create Administrator User: the Care2x administrator user that you will use later for initial configuration of the system will be created. </li>
-	<li>Save System Configuration: the system configuration of the system will be saved on the hard drive. </li>
-	<li>Install Optional DB Tables: you will be asked to choose wheather to install option database tables as ICD10 and OPS301 codes. </li>
-	<li>Rename Critical Installation Files: finally, some critical installation files will be renamed for security reasons. </li>
+	<li><b>Installation Settings:</b> enter your database details and choose the administrator username and password.</li>
+	<li><b>System Checks:</b> verify that your server meets the requirements for running Care2X.</li>
+	<li><b>License Agreement:</b> read and accept the GNU General Public License under which Care2X is distributed.</li>
+	<li><b>Database Schema:</b> create the database tables Care2X needs to operate.</li>
+	<li><b>Administrator Account:</b> create the administrator account you will use for the initial system configuration.</li>
+	<li><b>System Configuration:</b> save your settings to the configuration file on the server.</li>
+	<li><b>Optional Database Tables:</b> choose whether to install optional tables, such as the ICD-10 and OPS-301 code catalogs.</li>
+	<li><b>Secure the Installer:</b> rename critical installation files so they cannot be run again.</li>
 </ul>
-<p>Some of the above steps does not need user interaction and you may not notice their existance. </p>
-<p>In order to navigate between the different interaction steps you will generally need to click on the <a href="">Continue...</a> link at the bottom. If you want to restart the installation procedure then click on the <a href="">Restart Installation</a> link. </p>
-<p>For more detailed instructions you can follow the <a href="http://wiki.care2x.org/index.php/Installation_Guide">Care2x Installation Guide</a>. </p>
+<p>Some steps run automatically and require no input from you.</p>
+<p>Use the <b>Continue...</b> button at the bottom of the page to move to the next step. To start over at any point, use the <b>Restart Installation</b> button.</p>
+<p>For detailed instructions, see the <a href="https://github.com/elpidiolatorilla/Care2X/wiki">Care2X Wiki</a>.</p>
 </td></tr>

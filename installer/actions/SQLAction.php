@@ -71,6 +71,11 @@ class SQLAction extends BaseAction {
             return FALSE;
         }
 
+        if (empty($this->type)) {
+            $this->result_message = "Database type is not set. Go back to Installation Settings, fill in every field, and click Save.";
+            return FALSE;
+        }
+
         if (isset($this->params['db_field'])) {
             $database_field = $engine->getField($this->params['db_field']);
             $this->db_name = $database_field->value;
@@ -80,6 +85,16 @@ class SQLAction extends BaseAction {
             $this->result_message = "Could not determine database name, please provide a db_field or db_name parameter!";
             return FALSE;
         }
+    }
+
+    function setConnectionCharset($db) {
+        # Installer SQL files are UTF-8. Do not rely on the server default:
+        # a latin1 connection would misread symbols such as µ, €, £ and °
+        # before MySQL converts them into the latin1 seed columns.
+        if ($this->type == 'mysqli' && method_exists($db, 'setCharSet')) {
+            return $db->setCharSet('utf8mb4');
+        }
+        return TRUE;
     }
 
     function connect() {
@@ -113,7 +128,7 @@ class SQLAction extends BaseAction {
             @$ok = $db->Connect($address, $this->username, $this->password);
             if (!$ok) {
                 $this->result = INSTALLER_ACTION_FAIL;
-                $this->result_message = "Could not connect to $this->dbtype database server $address with username $this->username: ".$db->ErrorMsg();
+                $this->result_message = "Could not connect to $this->type database server $address with username $this->username: ".$db->ErrorMsg();
                 $this->loop = 2;
                 return FALSE;
             }
@@ -143,6 +158,13 @@ class SQLAction extends BaseAction {
                 $this->loop = 2;
                 return FALSE;
             }
+        }
+
+        if (!$this->setConnectionCharset($db)) {
+            $this->result = INSTALLER_ACTION_FAIL;
+            $this->result_message = "Could not set the database connection character set to utf8mb4: ".$db->ErrorMsg();
+            $this->loop = 2;
+            return FALSE;
         }
 
         return $db;

@@ -16,7 +16,7 @@ class Version{
 
 	var $actions;
 
-	var $finalAction;
+	var $finalActions = array();
 
 	var $tests;
 
@@ -42,7 +42,7 @@ class Version{
 
 	function addFinalAction($class_name, $title, $params) {
 		require_once Installer::getActionPath($class_name);
-		$this->finalAction = new $class_name($title, $params);
+		$this->finalActions[] = new $class_name($title, $params);
 	}
 
 	function getVersion(){

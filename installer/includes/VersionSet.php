@@ -132,15 +132,17 @@ class VersionSet extends BaseSet{
 		return $return;
 	}
 
-	function &getFinalAction($old_version) {
+	function getFinalActions($old_version) {
+		$actions = array();
 		$this->reset();
 		while ($version =& $this->get()){
 			if (version_compare($version->getVersion(), $old_version, '>')) {
-				return $version->finalAction;
+				foreach ($version->finalActions as $action) {
+					$actions[] = $action;
+				}
 			}
 		}
-
-		return FALSE;
+		return $actions;
 	}
 
 	function getNewestVersion() {

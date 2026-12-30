@@ -5,6 +5,12 @@ include(INSTALLER_PATH.'/helpers/TimeZoneHelper.php');
 include(INSTALLER_PATH.'/helpers/UriHelper.php');
 
 $timezoneList = TimeZoneHelper();
+$timezoneDefault = 'America/New_York';
+if (isset($_REQUEST['FIELDS']['timezone']) && in_array($_REQUEST['FIELDS']['timezone'], $timezoneList, true)) {
+	$timezoneDefault = $_REQUEST['FIELDS']['timezone'];
+} elseif (!in_array($timezoneDefault, $timezoneList, true) && !empty($timezoneList)) {
+	$timezoneDefault = $timezoneList[0];
+}
 $uri = UriHelper();
 $transferProtocol = ConnectionTypeHelper();
 
@@ -19,6 +25,7 @@ $version->addSeparator('Database Information');
 $version->collectOption('db_type', 'Server Type', array('MySQL'), array('mysqli'), 'mysqli');
 $version->collectText('db_user', 'User Name', 'root');
 $version->collectPassword('db_password', 'Password', '');
+$version->collectPassword('db_confirm', 'Password Confirm', '');
 $version->collectText('db_server', 'Server Address', 'localhost');
 $version->collectText('db_database', 'Database Name', 'care2x');
 $version->addSeparator('System Administrator User');
@@ -29,11 +36,10 @@ $version->addSeparator('Network Protocol and Domain');
 $version->collectOption('transfer_protocol', 'Transfer Protocol',array('http','https'), array('http','https'), $transferProtocol);
 $version->collectText('care2x_address', 'Care2x Host', $uri);
 $version->addSeparator('TimeZone Information');
-$version->collectOption('timezone', 'TimeZone', $timezoneList, $timezoneList, '');
-$version->addSeparator('Encryption Keys (legacy, unused since Stage 6)');
-$version->collectText('1st_key', '1st Key', bin2hex(random_bytes(24)));
-$version->collectText('2nd_key', '2nd Key', bin2hex(random_bytes(24)));
-$version->collectText('3rd_key', '3rd Key', bin2hex(random_bytes(24)));
+$version->collectOption('timezone', 'TimeZone', $timezoneList, $timezoneList, $timezoneDefault);
+# Legacy encryption keys are no longer collected: unused since
+# Stage 6. Random values are still written to the config below so
+# the $key/$key_2level/$key_login placeholders keep loading.
 $version->addSeparator('');
 
 $version->addTest('PHPVersionOver', array('5.3.0'));
@@ -49,6 +55,11 @@ $version->addTest('DBVersionOver', array(
     'type_field' => 'db_type',
     'version' => array('mysqli' => '4.0.0')));
 $version->addTest('AdminPasswordConfirmed', array(
+    'label' => 'Database',
+    'password_field' => 'db_password',
+    'confirm_field' => 'db_confirm'));
+$version->addTest('AdminPasswordConfirmed', array(
+    'label' => 'Administrator',
     'password_field' => 'admin_password',
     'confirm_field' => 'admin_confirm'));
 $version->addTest('WritableLocation', array(APP_PATH.'/cache'));
@@ -87,10 +98,11 @@ $version->addAction('ReplaceString', 'Save System Configuration', array(
         'INSTALL_DB_TYPE' => 'db_type',
         'INSTALL_ADDRESS' => 'care2x_address',
         'INSTALL_PROTOCOL' => 'transfer_protocol',
-        'INSTALL_KEY_1' => '1st_key',
-        'INSTALL_KEY_2' => '2nd_key',
-        'INSTALL_KEY_3' => '3rd_key',
-        'TIMEZONE' => 'timezone')
+        'TIMEZONE' => 'timezone'),
+	'strings' => array(
+		'INSTALL_KEY_1' => bin2hex(random_bytes(24)),
+		'INSTALL_KEY_2' => bin2hex(random_bytes(24)),
+		'INSTALL_KEY_3' => bin2hex(random_bytes(24)))
 	));
 
 

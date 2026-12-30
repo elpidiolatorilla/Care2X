@@ -1,14 +1,16 @@
 </table>
 		{if $FINISHED}
 			<div id="install_block">
-				<a href="{$APP_URL}">Start using Care2x</a>
+				<a class="c2x-nav-btn" href="{$APP_URL}">Start using Care2x</a>
 			</div>
 		{else}
 			<table id="install_block">
 			<tr>
-				<td align="left"><a href="{$smarty.server.PHP_SELF}?restart_installer=true">Restart Installation</a></td>
+				<td align="left"><a class="c2x-nav-btn" href="{$smarty.server.PHP_SELF}?restart_installer=true">Restart Installation</a></td>
 				{if $CAN_CONTINUE}
-				<td align="right"><a href="{$smarty.server.PHP_SELF}?next_step=true">Continue...</a></td>
+				<td align="right"><a class="c2x-nav-btn" href="{$smarty.server.PHP_SELF}?next_step=true">Continue...</a></td>
+				{else}
+				<td align="right"><span class="c2x-nav-btn c2x-nav-disabled" aria-disabled="true" title="Save the settings first">Continue...</span></td>
 				{/if}
 			</tr>
 			</table>
@@ -21,9 +23,9 @@
 				<td>
 					<p align="center">
 					<a href="http://www.care2x.org/">Care2x Home</a> ::
-					<a href="http://wiki.care2x.org/">Wiki</a> ::
-					<a href="http://sourceforge.net/mailarchive/forum.php?forum_name=care2002-developers">Mailing List</a> ::
-					<a href="http://sourceforge.net/projects/care2002/">SF.net Project</a>&nbsp;
+					<a href="https://github.com/elpidiolatorilla/Care2X/wiki">Wiki</a> ::
+					<a href="https://github.com/elpidiolatorilla/Care2X/discussions">Discussion board</a> ::
+					<a href="https://github.com/elpidiolatorilla/Care2X">Repository</a> ::
 					<a href="../copy_notice.txt">Copyright Notice</a>
 				</td>
 				<td align="right" valign="bottom">
@@ -31,5 +33,6 @@
 			</tr>
 		</table>
 	</div>
-</table>
+</div>
+</body>
 </html>

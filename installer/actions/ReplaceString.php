@@ -41,21 +41,31 @@ class ReplaceString extends BaseAction {
 			}
 
 			list($markers, $replacements) = $this->getReplacementArrays();
-			$file_contents = file($old_file);
-			if(count($file_contents) > 0){
-				$new_contents = preg_replace($markers, $replacements, $file_contents);
-
-				// Write new file
-				$file_handle = fopen($new_file, 'w+');
-				if(!$file_handle){
+			$file_contents = file_get_contents($old_file);
+			if($file_contents === FALSE || $file_contents === ''){
+				$this->result = INSTALLER_ACTION_FAIL;
+				$this->result_message = "Could not read from file $old_file.";
+				return $this->result;
+			}
+			// Literal replacement (not preg_replace): field values
+			// such as passwords may contain $ or \ sequences that
+			// preg_replace would treat as backreferences.
+			$new_contents = str_replace($markers, $replacements, $file_contents);
+			// Never claim success while a marker survives: a legacy
+			// PHP4-style constructor once left every marker/value
+			// empty on PHP 8, so the placeholder file was copied
+			// unchanged while reporting "Configuration saved".
+			foreach($markers as $marker){
+				if($marker !== '' && strpos($new_contents, $marker) !== FALSE){
 					$this->result = INSTALLER_ACTION_FAIL;
-					$this->result_message = "Could not write to file $new_file";
+					$this->result_message = "Configuration placeholder $marker was not replaced.";
 					return $this->result;
 				}
-				foreach($new_contents as $line){
-					fwrite($file_handle, $line);
-				}
-				fclose($file_handle);
+			}
+			if(file_put_contents($new_file, $new_contents) === FALSE){
+				$this->result = INSTALLER_ACTION_FAIL;
+				$this->result_message = "Could not write to file $new_file";
+				return $this->result;
 			}
 		}
 
@@ -68,8 +78,11 @@ class ReplaceString extends BaseAction {
 		$markers = array();
 		$replacements = array();
 		foreach($this->replacements as $replacement){
-			$markers[] = '/'.$replacement->marker.'/';
-			$replacements[] = $replacement->getReplacement();
+			$markers[] = $replacement->marker;
+			// Values land inside single-quoted PHP strings in the
+			// config template; escape backslash/quote so a password
+			// containing them cannot break (or inject into) the file.
+			$replacements[] = str_replace(array('\\', "'"), array('\\\\', "\\'"), (string)$replacement->getReplacement());
 		}
 		return array($markers, $replacements);
 	}
@@ -124,7 +137,7 @@ class ReplaceString_Replacement {
 
 	var $value;
 
-	function ReplaceString_Replacement($marker, $field = '', $string = ''){
+	function __construct($marker, $field = '', $string = ''){
 		$this->marker = $marker;
 		$this->field = $field;
 		$this->string = $string;
